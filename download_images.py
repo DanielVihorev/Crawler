@@ -14,7 +14,11 @@ def download_images(url, folder_path):
                 img_path = os.path.join(folder_path, img_name)
                 img_response = requests.get(img_url)
                 if img_response.status_code == 200:
-                    with open(img_path, 'wb') as f:
+                    base_real = os.path.realpath(folder_path)
+                    target_real = os.path.realpath(img_path)
+                    if os.path.commonpath([base_real, target_real]) != base_real:
+                        raise Exception("Invalid file path")
+                    with open(target_real, 'wb') as f:
                         f.write(img_response.content)
                     print(f"Downloaded: {img_name}")
                 else:
@@ -35,7 +39,11 @@ def download_pdfs(url, folder_path):
                 pdf_path = os.path.join(folder_path, pdf_name)
                 pdf_response = requests.get(pdf_url)
                 if pdf_response.status_code == 200:
-                    with open(pdf_path, 'wb') as f:
+                    base_real = os.path.realpath(folder_path)
+                    target_real = os.path.realpath(pdf_path)
+                    if os.path.commonpath([base_real, target_real]) != base_real:
+                        raise Exception("Invalid file path")
+                    with open(target_real, 'wb') as f:
                         f.write(pdf_response.content)
                     print(f"Downloaded: {pdf_name}")
                 else:
